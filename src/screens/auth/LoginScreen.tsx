@@ -1,10 +1,11 @@
 import { z } from "zod";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { View, Text, TextInput, TouchableOpacity } from "react-native";
+import { View, Text, TouchableOpacity } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { AuthStackParamList } from "../../navigation/AuthNavigator";
 import { LoginFormData } from "../../types/auth.types";
+import AppTextInput from "../../components/TextInput";
 
 const loginSchema = z.object({
   email: z.string().email("E-mail inválido"),
@@ -38,19 +39,15 @@ export default function LoginScreen({ navigation }: Props) {
         name="email"
         render={({ field: { onChange, value } }) => (
           <View className="mb-4">
-            <TextInput
+            <AppTextInput
               className={`border rounded-lg p-4 text-base ${errors.email ? "border-red-500" : "border-gray-300"}`}
               placeholder="E-mail"
               onChangeText={onChange}
               value={value}
               keyboardType="email-address"
               autoCapitalize="none"
+              error={errors.email?.message}
             />
-            {errors.email && (
-              <Text className="text-red-500 text-xs mt-1">
-                {errors.email.message}
-              </Text>
-            )}
           </View>
         )}
       />
@@ -60,18 +57,14 @@ export default function LoginScreen({ navigation }: Props) {
         name="password"
         render={({ field: { onChange, value } }) => (
           <View className="mb-4">
-            <TextInput
+            <AppTextInput
               className={`border rounded-lg p-4 text-base ${errors.password ? "border-red-500" : "border-gray-300"}`}
               placeholder="Senha"
               onChangeText={onChange}
               value={value}
               secureTextEntry
+              error={errors.password?.message}
             />
-            {errors.password && (
-              <Text className="text-red-500 text-xs mt-1">
-                {errors.password.message}
-              </Text>
-            )}
           </View>
         )}
       />
