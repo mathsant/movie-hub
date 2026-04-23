@@ -1,23 +1,25 @@
-import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import {
   View,
   Text,
-  ActivityIndicator,
-  ScrollView,
   Image,
+  ScrollView,
+  ActivityIndicator,
   TouchableOpacity,
   FlatList,
 } from "react-native";
+import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { AppStackParamList } from "../../navigation/AppNavigator";
-import { useMovieCredits, useMovieDetails } from "../../hooks/useMovies";
+import { useMovieDetails, useMovieCredits } from "../../hooks/useMovies";
+import { useFavoritesStore } from "../../store/favoritesStore";
+import { Ionicons } from "@expo/vector-icons";
 
 type Props = NativeStackScreenProps<AppStackParamList, "MovieDetail">;
 
 export default function MovieDetailScreen({ route, navigation }: Props) {
   const { movieId } = route.params;
-
   const { data: movie, isLoading: loadingMovie } = useMovieDetails(movieId);
   const { data: credits, isLoading: loadingCredits } = useMovieCredits(movieId);
+  const { addFavorite, removeFavorite, isFavorite } = useFavoritesStore();
 
   const isLoading = loadingMovie || loadingCredits;
 
@@ -46,6 +48,24 @@ export default function MovieDetailScreen({ route, navigation }: Props) {
     : null;
 
   const cast = credits?.cast?.slice(0, 15) ?? [];
+  const favorited = isFavorite(movie.id);
+
+  const handleFavorite = () => {
+    if (favorited) {
+      removeFavorite(movie.id);
+    } else {
+      addFavorite({
+        id: movie.id,
+        title: movie.title,
+        overview: movie.overview,
+        poster_path: movie.poster_path,
+        backdrop_path: movie.backdrop_path,
+        vote_average: movie.vote_average,
+        release_date: movie.release_date,
+        genre_ids: movie.genres?.map((g) => g.id) ?? [],
+      });
+    }
+  };
 
   return (
     <ScrollView
@@ -67,7 +87,20 @@ export default function MovieDetailScreen({ route, navigation }: Props) {
           className="absolute top-12 left-4 bg-black/50 rounded-full w-10 h-10 items-center justify-center"
           onPress={() => navigation.goBack()}
         >
-          <Text className="text-white text-lg">←</Text>
+          <Ionicons name="arrow-back" size={20} color="#fff" />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          className="absolute top-12 right-4 bg-black/50 rounded-full w-10 h-10 items-center justify-center"
+          onPress={handleFavorite}
+        >
+          <View>
+            <Ionicons
+              name={favorited ? "heart" : "heart-outline"}
+              size={20}
+              color={favorited ? "#ef4444" : "#fff"}
+            />
+          </View>
         </TouchableOpacity>
       </View>
 

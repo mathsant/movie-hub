@@ -51,9 +51,10 @@ export default function HomeScreen() {
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 16 }}
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <MovieCard
               movie={item}
+              index={index}
               onPress={() =>
                 navigation.navigate("MovieDetail", { movieId: item.id })
               }
@@ -72,9 +73,10 @@ export default function HomeScreen() {
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 16 }}
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <MovieCard
               movie={item}
+              index={index}
               onPress={() =>
                 navigation.navigate("MovieDetail", { movieId: item.id })
               }
