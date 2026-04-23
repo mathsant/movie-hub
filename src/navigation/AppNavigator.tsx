@@ -3,6 +3,8 @@ import HomeScreen from "../screens/app/HomeScreen";
 import SearchScreen from "../screens/app/SearchScreen";
 import FavoritesScreen from "../screens/app/FavoritesScreen";
 import ProfileScreen from "../screens/app/ProfileScreen";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import MovieDetailScreen from "../screens/app/MovieDetailScreen";
 
 export type AppTabParamList = {
   Home: undefined;
@@ -11,9 +13,15 @@ export type AppTabParamList = {
   Profile: undefined;
 };
 
-const Tab = createBottomTabNavigator<AppTabParamList>();
+export type AppStackParamList = {
+  Tabs: undefined;
+  MovieDetail: { movieId: number };
+};
 
-export default function AppNavigator() {
+const Tab = createBottomTabNavigator<AppTabParamList>();
+const Stack = createNativeStackNavigator<AppStackParamList>();
+
+function TabNavigator() {
   return (
     <Tab.Navigator screenOptions={{ headerShown: false }}>
       <Tab.Screen name="Home" component={HomeScreen} />
@@ -21,5 +29,14 @@ export default function AppNavigator() {
       <Tab.Screen name="Favorites" component={FavoritesScreen} />
       <Tab.Screen name="Profile" component={ProfileScreen} />
     </Tab.Navigator>
+  );
+}
+
+export default function AppNavigator() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="Tabs" component={TabNavigator} />
+      <Stack.Screen name="MovieDetail" component={MovieDetailScreen} />
+    </Stack.Navigator>
   );
 }
