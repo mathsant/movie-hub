@@ -1,3 +1,4 @@
+import { Ionicons } from "@expo/vector-icons";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import HomeScreen from "../screens/app/HomeScreen";
 import SearchScreen from "../screens/app/SearchScreen";
@@ -23,7 +24,26 @@ const Stack = createNativeStackNavigator<AppStackParamList>();
 
 function TabNavigator() {
   return (
-    <Tab.Navigator screenOptions={{ headerShown: false }}>
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        headerShown: false,
+        tabBarActiveTintColor: "#ef4444",
+        tabBarInactiveTintColor: "#9ca3af",
+        tabBarStyle: { borderTopColor: "#f3f4f6" },
+        tabBarIcon: ({ color, size, focused }) => {
+          const icons: Record<string, keyof typeof Ionicons.glyphMap> = {
+            Home: focused ? "home" : "home-outline",
+            Search: focused ? "search" : "search-outline",
+            Favorites: focused ? "heart" : "heart-outline",
+            Profile: focused ? "person" : "person-outline",
+          };
+
+          return (
+            <Ionicons name={icons[route.name]} size={size} color={color} />
+          );
+        },
+      })}
+    >
       <Tab.Screen name="Home" component={HomeScreen} />
       <Tab.Screen name="Search" component={SearchScreen} />
       <Tab.Screen name="Favorites" component={FavoritesScreen} />
